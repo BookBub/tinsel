@@ -11,13 +11,14 @@
       supportedSystems = [ "aarch64-linux" "aarch64-darwin" "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     in {
-      devShells = forAllSystems (system: 
+      devShells = forAllSystems (system:
         let
           pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
         in {
           default = pkgs.mkShell {
             buildInputs = [
               (pkgs.leiningen.override { jdk = pkgs.openjdk25; })
+              pkgs.gnupg
             ];
           };
         }
